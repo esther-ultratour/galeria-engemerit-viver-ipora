@@ -1,10 +1,10 @@
 (function (w, d) {
   'use strict';
 
-  var BASE = 'https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/makeit/horizon/ferramentas/galeria/';
+  var BASE = 'https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/Engemerit/ferramentas/galeria/';
   var GALLERY_URL       = BASE + 'index.html';
 
-  var BG = '#8A122B';   // vinho do empreendimento — aparece enquanto o iframe carrega
+  var BG = '#107F81';   // verde-azulado do empreendimento — aparece enquanto o iframe carrega
 
   var overlay    = null;
   var msgHandler = null;
@@ -32,7 +32,7 @@
     var iframe = d.createElement('iframe');
     iframe.src = iframeSrc;
     iframe.style.cssText = 'width:100%;height:100%;border:none;display:block;background:' + BG + ';';
-    iframe.setAttribute('allow', allow || 'fullscreen');
+    iframe.setAttribute('allow', allow || 'autoplay; fullscreen');
 
     overlay.appendChild(iframe);
     d.body.appendChild(overlay);
@@ -70,6 +70,11 @@
   // GaleriaPlantas(1) → abre galeria de plantas · GaleriaPlantas(0) → fecha
   w.GaleriaPlantas = function (show) {
     if (show === 1) _open('plantas'); else _close();
+  };
+
+  // GaleriaVideo(1) → abre o vídeo do empreendimento · GaleriaVideo(0) → fecha
+  w.GaleriaVideo = function (show) {
+    if (show === 1) _open('video'); else _close();
   };
 
   // ── Cortina de transição (troca de período: diurno ↔ entardecer etc.) ──

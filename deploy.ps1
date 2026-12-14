@@ -1,5 +1,5 @@
 <#
-  deploy.ps1 — Deploy da galeria Horizon (Make it) para o AWS S3.
+  deploy.ps1 — Deploy da galeria Viver Ipora (Engemerit) para o AWS S3.
 
   Uso:
     ./deploy.ps1             # sync completo + cache-control no HTML/JS
@@ -11,7 +11,7 @@
 param([switch]$QuickHtml)
 
 $ErrorActionPreference = 'Stop'
-$Bucket = 's3://skylineip/Tour Virtual/makeit/horizon/ferramentas/galeria'
+$Bucket = 's3://skylineip/Tour Virtual/Engemerit/ferramentas/galeria'
 $NoCache = 'no-cache,no-store,must-revalidate'
 
 Set-Location -Path $PSScriptRoot
@@ -27,12 +27,11 @@ function Copy-Html($file) {
 }
 
 if (-not $QuickHtml) {
-  # Sobe SO o que a galeria consome (fica de fora: _originais/, scripts, docs).
+  # Sobe SO o que a galeria consome (fica de fora: originais, scripts, docs).
   aws s3 sync . "$Bucket/" `
     --exclude "*" `
     --include "index.html" --include "inject.js" `
-    --include "assets/brand/*" --include "assets/fachada/*" --include "assets/areas-comuns/*" `
-    --include "assets/apartamento/*" --include "assets/plantas/*" --include "assets/miniaturas/*" `
+    --include "assets/brand/*" --include "assets/web/*" `
     --exclude "*Thumbs.db" `
     --delete
 }
@@ -42,4 +41,4 @@ Copy-Html 'index.html'
 Copy-Html 'inject.js'
 
 Write-Host 'Deploy concluido.' -ForegroundColor Green
-Write-Host "Base: https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/makeit/horizon/ferramentas/galeria/" -ForegroundColor DarkGray
+Write-Host "Base: https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/Engemerit/ferramentas/galeria/" -ForegroundColor DarkGray
