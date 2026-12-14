@@ -9,6 +9,10 @@ assets/*.pdf
 # Lixo do Windows Explorer
 Thumbs.db
 
-# Renders originais (1,4 GB) — fonte das imagens otimizadas em assets/
-# Ficam só na máquina; o que sobe para o S3 é a versão WebP.
-_originais/
+# Originais entregues — ficam só na máquina; o que sobe para o S3 é assets/web/
+assets/externas/
+assets/internas/
+assets/implantacao/
+assets/plantas/
+# Vídeo comprimido (passa do limite do GitHub) — gerado por build_assets.py, vai para o S3
+assets/web/video/*.mp4

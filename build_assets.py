@@ -1,24 +1,28 @@
-"""build_assets.py — gera assets/ a partir do material entregue em `_originais/`.
+"""build_assets.py — gera assets/web/ a partir dos originais entregues em assets/.
 
-  assets/<destino>.webp              imagem do lightbox  (lado maior <= 2600 px; plantas <= 4300 px)
-  assets/miniaturas/<destino>.webp   miniatura da grade  (lado maior <=  900 px; plantas <= 1400 px)
+  assets/web/<destino>.webp              imagem do lightbox
+  assets/web/miniaturas/<destino>.webp   miniatura da grade
+  assets/web/video/                      video comprimido (1080p e 720p) + capa
 
-O de-para (arquivo entregue -> nome final) fica em `assets-map.tsv` (TAB).
-Plantas e o 3D do entorno vem em PNG com transparencia: o canal alfa e mantido
-(WebP com alfa) e o desenho e recortado na propria caixa, com uma margem.
+O de-para (original -> nome publicado) fica em `assets-map.tsv` (TAB).
+Plantas em PNG com transparencia mantem o canal alfa (WebP com alfa).
 
-Uso:  python build_assets.py          # so o que falta
-      python build_assets.py --force  # tudo
-Requisito: Pillow  (pip install pillow)
+Uso:  py build_assets.py          # so o que falta
+      py build_assets.py --force  # tudo
+Requisitos: Pillow (pip install pillow) e ffmpeg no PATH (video).
 """
+import subprocess
 import sys
 from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
-SRC = ROOT / '_originais'
-OUT = ROOT / 'assets'
+SRC = ROOT / 'assets'
+OUT = SRC / 'web'
 FORCE = '--force' in sys.argv
+Image.MAX_IMAGE_PIXELS = None
+
+POSTER_AT = '89'   # segundo do video usado como capa
 
 
 def fresh(src, dst):
@@ -32,15 +36,9 @@ def fit(im, longest):
 
 
 def trim(im):
-    """Recorta na caixa do que nao e transparente, com 3,5 % de margem."""
+    """Recorta na caixa do que nao e transparente."""
     box = im.getchannel('A').point(lambda v: 255 if v > 8 else 0).getbbox()
-    if not box:
-        return im
-    im = im.crop(box)
-    pad = round(max(im.size) * 0.035)
-    out = Image.new('RGBA', (im.width + 2 * pad, im.height + 2 * pad), (0, 0, 0, 0))
-    out.paste(im, (pad, pad))
-    return out
+    return im.crop(box) if box else im
 
 
 def save(im, path, quality):
@@ -48,29 +46,63 @@ def save(im, path, quality):
     im.save(path, 'WEBP', quality=quality, method=6)
 
 
-done = skipped = 0
-for line in (ROOT / 'assets-map.tsv').read_text(encoding='utf-8').splitlines():
-    if not line.strip():
-        continue
-    rel, dst = line.split('\t')
-    src = SRC / rel
-    full, thumb = OUT / f'{dst}.webp', OUT / 'miniaturas' / f'{dst}.webp'
-    if not src.exists():
-        print(f'  falta: {rel}')
-        continue
-    if fresh(src, full) and fresh(src, thumb):
-        skipped += 1
-        continue
-    plan = dst.startswith('plantas/')
-    im = Image.open(src)
-    if plan:
-        im = trim(im.convert('RGBA'))
-        save(fit(im, 4300), full, 97)
-        save(fit(im, 1400), thumb, 80)
-    else:
-        im = im.convert('RGB')
-        save(fit(im, 2600), full, 84)
-        save(fit(im, 900), thumb, 76)
-    done += 1
-    print(f'  {dst}')
-print(f'Imagens: {done} geradas, {skipped} ja atualizadas.')
+def images():
+    done = skipped = 0
+    for line in (ROOT / 'assets-map.tsv').read_text(encoding='utf-8').splitlines():
+        if not line.strip():
+            continue
+        rel, dst = line.split('\t')
+        src = SRC / rel
+        full, thumb = OUT / f'{dst}.webp', OUT / 'miniaturas' / f'{dst}.webp'
+        if not src.exists():
+            print(f'  falta: {rel}')
+            continue
+        if fresh(src, full) and fresh(src, thumb):
+            skipped += 1
+            continue
+        im = Image.open(src)
+        if dst.startswith('plantas/'):
+            im = trim(im.convert('RGBA'))
+            save(im, full, 90)
+            save(fit(im, 900), thumb, 80)
+        else:
+            im = im.convert('RGB')
+            big = dst.startswith('implantacao/')   # numeros dos lotes precisam de nitidez
+            save(fit(im, 3000 if big else 2200), full, 92 if big else 84)
+            save(fit(im, 1600 if big else 900), thumb, 80)
+        done += 1
+        w, h = Image.open(full).size
+        print(f'  {dst}  {w}x{h}')
+    print(f'Imagens: {done} geradas, {skipped} ja atualizadas.')
+
+
+def ffmpeg(*args):
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', *args], check=True)
+
+
+def video():
+    # busca por extensao: o acento no nome do arquivo pode vir decomposto (NFD)
+    src = next((SRC / 'video').glob('*.mp4'), None)
+    if not src:
+        print('  falta: video/*.mp4')
+        return
+    out = OUT / 'video'
+    out.mkdir(parents=True, exist_ok=True)
+    for name, scale, crf, rate in (('viver-ipora-1080', 1080, '23', 5000), ('viver-ipora-720', 720, '24', 2500)):
+        dst = out / f'{name}.mp4'
+        if fresh(src, dst):
+            continue
+        ffmpeg('-i', str(src), '-vf', f'scale=-2:{scale}',
+               '-c:v', 'libx264', '-preset', 'slow', '-crf', crf,
+               '-maxrate', f'{rate}k', '-bufsize', f'{rate * 2}k',
+               '-profile:v', 'high', '-pix_fmt', 'yuv420p',
+               '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', str(dst))
+        print(f'  video/{dst.name}  {dst.stat().st_size / 1e6:.0f} MB')
+    poster = out / 'capa.webp'
+    if not fresh(src, poster):
+        ffmpeg('-ss', POSTER_AT, '-i', str(src), '-frames:v', '1', '-quality', '86', str(poster))
+        print('  video/capa.webp')
+
+
+images()
+video()

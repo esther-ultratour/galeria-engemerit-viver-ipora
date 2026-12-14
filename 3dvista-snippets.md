@@ -1,11 +1,11 @@
-# Trechos para colar no 3DVista — Horizon
+# Trechos para colar no 3DVista — Viver Iporá (Engemerit)
 
 ## 1. Loader — cole no **JavaScript global do projeto** (roda uma vez)
 
 ```js
 (function(){
   var s = document.createElement('script');
-  s.src = 'https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/makeit/horizon/ferramentas/galeria/inject.js?v=' + Date.now();
+  s.src = 'https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/Engemerit/ferramentas/galeria/inject.js?v=' + Date.now();
   document.head.appendChild(s);
 })();
 ```
@@ -14,7 +14,8 @@
 
 ```js
 GaleriaImagens(1);   // abre a galeria de imagens   · GaleriaImagens(0) fecha
-GaleriaPlantas(1);   // abre plantas + entorno 3D   · GaleriaPlantas(0) fecha
+GaleriaPlantas(1);   // abre implantação + plantas  · GaleriaPlantas(0) fecha
+GaleriaVideo(1);     // abre o vídeo                · GaleriaVideo(0) fecha
 ```
 
 ## 3. Fade global na troca de período (diurno ↔ entardecer)
@@ -27,4 +28,4 @@ No botão de troca, monte a sequência de ações nesta ordem:
 4. **Wait / Delay:** 300 ms                  (deixa o novo período carregar)
 5. **JavaScript:** `FadePeriodo(0);`        (tela revela)
 
-Opcional: `FadePeriodo(1, 700, '#8A122B')` muda duração e cor da cortina.
+Opcional: `FadePeriodo(1, 700, '#107F81')` muda duração e cor da cortina.

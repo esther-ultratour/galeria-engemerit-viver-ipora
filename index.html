@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Galeria — Horizon</title>
+  <title>Galeria — Viver Iporá · Engemerit</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Poppins em todo o projeto -->
@@ -12,17 +12,19 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      /* HORIZON · Make it — vinho 8A122B, vermelho A6122B e creme FFFCF2 */
-      --wine: #8A122B;
-      --red: #A6122B;
-      --cream: #FFFCF2;
-      --wine-deep: #4A0A17;           /* vinho profundo: só sombras e palco do lightbox */
-      --ink: #8A122B;                 /* texto sobre o creme */
-      --cream-70: rgba(255,252,242,0.72);
-      --cream-40: rgba(255,252,242,0.40);
-      --cream-20: rgba(255,252,242,0.20);
-      --cream-10: rgba(255,252,242,0.10);
-      --cream-06: rgba(255,252,242,0.06);
+      /* VIVER IPORÁ · Engemerit — 59B147, 107F81, 0C7533, E7EAEC e BDD5EB */
+      --green: #59B147;
+      --teal: #107F81;
+      --forest: #0C7533;
+      --ice: #E7EAEC;
+      --sky: #BDD5EB;
+      --deep: #0A2F45;                /* só sombras e palco do lightbox */
+      --ink: #0C7533;                 /* texto sobre o claro */
+      --ice-70: rgba(231,234,236,0.76);
+      --ice-40: rgba(231,234,236,0.42);
+      --ice-20: rgba(231,234,236,0.20);
+      --ice-10: rgba(231,234,236,0.10);
+      --ice-06: rgba(231,234,236,0.06);
       --font-serif: 'Poppins', system-ui, sans-serif;
       --font-sans: 'Poppins', system-ui, sans-serif;
       --soft: cubic-bezier(0.22, 0.8, 0.24, 1);        /* desaceleração longa, sem trancos */
@@ -38,8 +40,8 @@
     html, body {
       height: 100%;
       overflow: hidden;
-      background: var(--wine) url('assets/brand/bg.svg') center / cover no-repeat fixed;
-      color: var(--cream);
+      background: var(--deep) url('assets/brand/bg.svg') center / cover no-repeat fixed;
+      color: var(--ice);
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
     }
@@ -48,7 +50,7 @@
     #atmos { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
     #atmos::before {
       content: ''; position: absolute; inset: 0;
-      background: linear-gradient(155deg, rgba(166,18,43,0.55) 0%, rgba(138,18,43,0) 48%, rgba(166,18,43,0.5) 100%);
+      background: linear-gradient(155deg, rgba(16,127,129,0.30) 0%, rgba(16,127,129,0) 48%, rgba(12,117,51,0.42) 100%);
     }
     .blob {
       position: absolute; border-radius: 50%;
@@ -57,11 +59,11 @@
       will-change: transform;
     }
     .blob.b1 { width: 62vmax; height: 62vmax; left: -22vmax; top: -26vmax; --t: 28s;
-      background: radial-gradient(circle at 40% 40%, var(--red), transparent 66%); }
+      background: radial-gradient(circle at 40% 40%, rgba(16,127,129,0.75), transparent 66%); }
     .blob.b2 { width: 48vmax; height: 48vmax; right: -16vmax; top: 18vh; --t: 34s; animation-delay: .4s, 0s;
-      background: radial-gradient(circle at 50% 50%, rgba(255,252,242,0.20), transparent 64%); }
+      background: radial-gradient(circle at 50% 50%, rgba(189,213,235,0.22), transparent 64%); }
     .blob.b3 { width: 56vmax; height: 56vmax; left: 12vw; bottom: -30vmax; --t: 31s; animation-delay: .8s, 0s;
-      background: radial-gradient(circle at 50% 50%, var(--red), transparent 66%); }
+      background: radial-gradient(circle at 50% 50%, rgba(89,177,71,0.40), transparent 66%); }
     @keyframes blobIn { to { opacity: 1; } }
     @keyframes drift {
       0%   { transform: translate3d(0, 0, 0) scale(1); }
@@ -72,7 +74,7 @@
     #glow {
       position: absolute; left: 0; top: 0; width: 520px; height: 520px; margin: -260px 0 0 -260px;
       border-radius: 50%; opacity: 0; transition: opacity 0.8s ease;
-      background: radial-gradient(circle, rgba(255,252,242,0.13), transparent 62%);
+      background: radial-gradient(circle, rgba(231,234,236,0.13), transparent 62%);
       will-change: transform;
     }
     #glow.on { opacity: 1; }
@@ -87,15 +89,17 @@
       margin: 14px var(--pad) 0;
       padding: 10px 12px 10px 28px;
       border-radius: 14px;
-      background: linear-gradient(120deg, rgba(255,252,242,0.14), rgba(255,252,242,0.06));
-      border: 1px solid var(--cream-20);
+      background: linear-gradient(120deg, rgba(231,234,236,0.14), rgba(231,234,236,0.06));
+      border: 1px solid var(--ice-20);
       -webkit-backdrop-filter: blur(20px) saturate(1.25); backdrop-filter: blur(20px) saturate(1.25);
-      box-shadow: 0 18px 40px -18px rgba(40,0,10,0.6), inset 0 1px 0 rgba(255,252,242,0.18);
+      box-shadow: 0 18px 40px -18px rgba(4,24,40,0.6), inset 0 1px 0 rgba(231,234,236,0.18);
       animation: dropIn 1s var(--soft) both;
     }
     @keyframes dropIn { from { opacity: 0; transform: translateY(-26px); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
 
-    #g-logo { height: clamp(34px, 3.8vw, 50px); width: auto; display: block; flex-shrink: 0; }
+    #g-brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    #g-logo { height: clamp(34px, 3.8vw, 50px); width: auto; display: block; }
+    #g-brand span { font: 600 clamp(13px, 1.2vw, 17px)/1.05 var(--font-sans); letter-spacing: 0.02em; }
 
     #chips {
       position: relative; flex: 1; min-width: 0;
@@ -106,8 +110,8 @@
     /* a "gota" de creme que escorrega até o chip ativo */
     .chip-ink {
       position: absolute; left: 0; top: 0; width: 0; height: 0;
-      border-radius: 9px; background: var(--cream);
-      box-shadow: 0 8px 22px -6px rgba(40,0,10,0.55);
+      border-radius: 9px; background: var(--ice);
+      box-shadow: 0 8px 22px -6px rgba(4,24,40,0.55);
       transition: transform 0.7s var(--flow), width 0.7s var(--flow), height 0.7s var(--flow);
       pointer-events: none;
     }
@@ -115,27 +119,27 @@
       position: relative; z-index: 1;
       padding: 10px 22px; border: none; background: transparent; cursor: pointer;
       font: 600 11.5px/1 var(--font-sans); letter-spacing: 0.09em; text-transform: uppercase;
-      color: var(--cream); white-space: nowrap; border-radius: 9px;
+      color: var(--ice); white-space: nowrap; border-radius: 9px;
       transition: color 0.45s var(--soft), transform 0.3s var(--soft);
     }
     .chip:hover { transform: translateY(-1px); }
-    .chip.active { color: var(--wine); }
+    .chip.active { color: var(--ink); }
     .chip .n { font-weight: 500; opacity: 0.55; margin-left: 6px; letter-spacing: 0.02em; }
 
     #btn-close {
       width: 44px; height: 44px; flex-shrink: 0; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
-      border: 1px solid var(--cream-40); background: var(--cream-06); color: var(--cream);
+      border: 1px solid var(--ice-40); background: var(--ice-06); color: var(--ice);
       border-radius: 50%;
       transition: background 0.4s var(--soft), color 0.4s var(--soft), transform 0.6s var(--flow);
     }
-    #btn-close:hover { background: var(--cream); color: var(--wine); transform: rotate(90deg); }
+    #btn-close:hover { background: var(--ice); color: var(--ink); transform: rotate(90deg); }
 
     /* ── ÁREA ROLÁVEL ──────────────────────────────────────────── */
     #g-scroll { flex: 1; overflow-y: auto; overflow-x: hidden; scroll-behavior: smooth; padding: 6px var(--pad) 0; }
     #g-scroll::-webkit-scrollbar { width: 6px; }
     #g-scroll::-webkit-scrollbar-track { background: transparent; }
-    #g-scroll::-webkit-scrollbar-thumb { background: var(--cream-40); border-radius: 6px; }
+    #g-scroll::-webkit-scrollbar-thumb { background: var(--ice-40); border-radius: 6px; }
     #g-grid { width: 80%; max-width: 2000px; margin: 0 auto; transition: opacity 0.3s var(--soft), transform 0.3s var(--soft), filter 0.3s var(--soft); }
     #g-grid.leaving { opacity: 0; transform: translateY(-12px) scale(0.985); filter: blur(8px); }
 
@@ -146,9 +150,9 @@
       font: 300 clamp(28px, 3.6vw, 48px)/1.1 var(--font-serif);
       letter-spacing: -0.02em;
     }
-    .block-title em { font-style: italic; font-weight: 300; color: var(--cream-70); }
-    .block-meta { font: 500 11px/1 var(--font-sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--cream-70); padding-bottom: 8px; white-space: nowrap; }
-    .rule { display: block; width: clamp(120px, 16vw, 220px); height: 2px; margin-top: 14px; background: var(--cream-40); transform: scaleX(0); transform-origin: left; transition: transform 1.6s var(--soft) 0.3s; }
+    .block-title em { font-style: italic; font-weight: 300; color: var(--sky); }
+    .block-meta { font: 500 11px/1 var(--font-sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--sky); padding-bottom: 8px; white-space: nowrap; }
+    .rule { display: block; width: clamp(120px, 16vw, 220px); height: 3px; border-radius: 3px; margin-top: 14px; background: linear-gradient(90deg, var(--green), var(--sky)); transform: scaleX(0); transform-origin: left; transition: transform 1.6s var(--soft) 0.3s; }
     .block.in .rule { transform: none; }
 
     /* ── MOSAICO ───────────────────────────────────────────────── */
@@ -174,14 +178,14 @@
     .tile {
       position: relative; display: block; width: 100%; height: 100%; padding: 0; text-align: left;
       grid-column: var(--cs, auto) / span var(--c, 4); grid-row: span var(--r, 4);
-      border: 1px solid var(--cream-20); cursor: pointer; color: var(--cream);
-      background: linear-gradient(110deg, var(--cream-06) 30%, var(--cream-20) 50%, var(--cream-06) 70%) 0 0 / 220% 100%;
+      border: 1px solid var(--ice-20); cursor: pointer; color: var(--ice);
+      background: linear-gradient(110deg, var(--ice-06) 30%, var(--ice-20) 50%, var(--ice-06) 70%) 0 0 / 220% 100%;
       animation: shimmer 2.2s linear infinite;
       overflow: hidden; isolation: isolate;
-      box-shadow: 0 22px 44px -22px rgba(40,0,10,0.7);
+      box-shadow: 0 22px 44px -22px rgba(4,24,40,0.7);
       font-family: inherit;
     }
-    .tile.ready { animation: none; background: var(--wine-deep); }
+    .tile.ready { animation: none; background: var(--deep); }
     @keyframes shimmer { to { background-position: -220% 0; } }
     /* formas orgânicas: a cada cartão, uma silhueta — e ao passar o mouse ela vira a oposta */
     .tile { border-radius: 6px; }
@@ -199,7 +203,7 @@
     /* brilho que segue o cursor dentro do cartão */
     .tile-glow {
       position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
-      background: radial-gradient(360px circle at var(--px, 50%) var(--py, 50%), rgba(255,252,242,0.30), transparent 60%);
+      background: radial-gradient(360px circle at var(--px, 50%) var(--py, 50%), rgba(231,234,236,0.30), transparent 60%);
       mix-blend-mode: soft-light; transition: opacity 0.6s var(--soft);
     }
     .tile:hover .tile-glow { opacity: 0; }
@@ -207,130 +211,78 @@
     .tile-cap {
       position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
       padding: 36px 16px 12px;
-      background: linear-gradient(to top, rgba(74,10,23,0.88) 0%, rgba(74,10,23,0.45) 55%, transparent 100%);
+      background: linear-gradient(to top, rgba(10,47,69,0.88) 0%, rgba(10,47,69,0.45) 55%, transparent 100%);
       pointer-events: none;
     }
     .tile-cap b { display: block; font: 500 clamp(12px, 0.95vw, 14px)/1.2 var(--font-serif); letter-spacing: -0.01em; }
-    .tile-cap i { display: block; margin-top: 3px; font: 400 9px/1.3 var(--font-sans); font-style: normal; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cream-70); }
+    .tile-cap i { display: block; margin-top: 3px; font: 400 9px/1.3 var(--font-sans); font-style: normal; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ice-70); }
 
     .tile-zoom {
       position: absolute; top: 16px; right: 16px; z-index: 3;
       width: 38px; height: 38px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
-      background: var(--cream); color: var(--wine);
+      background: var(--ice); color: var(--ink);
       opacity: 0; transform: scale(0.5) rotate(-40deg);
       transition: opacity 0.4s var(--soft), transform 0.7s var(--flow);
-      box-shadow: 0 8px 20px rgba(40,0,10,0.45);
+      box-shadow: 0 8px 20px rgba(4,24,40,0.45);
     }
     .tile.ready:hover .tile-zoom { opacity: 1; transform: none; }
-    .tile:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
+    .tile:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
 
     /* ── CARTÃO "PAPEL" (plantas e implantação: desenho sobre creme) ─ */
-    .tile.paper { background: var(--cream); border-color: var(--cream); animation: none; box-shadow: 0 30px 60px -26px rgba(40,0,10,0.75); color: var(--ink); }
+    .tile.paper { background: var(--ice); border-color: var(--ice); animation: none; box-shadow: 0 30px 60px -26px rgba(4,24,40,0.75); color: var(--ink); }
     .tile.paper > img { object-fit: contain; padding: 20px 20px 64px; transform: scale(1); filter: none; }
     .tile.paper:hover > img { transform: scale(1.04); }
-    .tile.paper .tile-glow { background: radial-gradient(380px circle at var(--px, 50%) var(--py, 50%), rgba(166,18,43,0.14), transparent 62%); mix-blend-mode: multiply; }
+    .b-implantacao .tile.paper > img { padding: 10px 10px 56px; }
+    .tile.paper .tile-glow { background: radial-gradient(380px circle at var(--px, 50%) var(--py, 50%), rgba(89,177,71,0.14), transparent 62%); mix-blend-mode: multiply; }
     .paper-tag { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; padding: 14px 20px 16px; pointer-events: none; }
-    .paper-tag b { font: 500 15px/1 var(--font-sans); color: var(--wine); letter-spacing: 0.02em; }
-    .paper-tag i { font: 400 10.5px/1 var(--font-sans); font-style: normal; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(138,18,43,0.62); }
-    .tile.paper .tile-zoom { background: var(--wine); color: var(--cream); opacity: 1; transform: none; top: auto; bottom: 16px; right: 16px; }
+    .paper-tag b { font: 500 15px/1 var(--font-sans); color: var(--ink); letter-spacing: 0.02em; }
+    .paper-tag i { font: 400 10.5px/1 var(--font-sans); font-style: normal; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(12,117,51,0.62); }
+    .tile.paper .tile-zoom { background: var(--ink); color: var(--ice); opacity: 1; transform: none; top: auto; bottom: 16px; right: 16px; }
     .tile.paper:hover .tile-zoom { transform: scale(1.12) rotate(8deg); }
 
-    /* ── PLANTAS: um cartão, duas plantas alternadas por botão ── */
-    .plan-card { background: var(--cream); color: var(--wine); border-radius: 14px; overflow: hidden; box-shadow: 0 30px 60px -26px rgba(40,0,10,0.75); }
-    .plan-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 20px; border-bottom: 1px solid rgba(138,18,43,0.14); }
-    .plan-name { font: 500 14px/1.2 var(--font-sans); } .plan-name small { display: block; margin-top: 4px; font: 400 9.5px/1 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: rgba(138,18,43,0.62); }
-    .plan-tabs { display: flex; gap: 4px; padding: 4px; border: 1px solid rgba(138,18,43,0.28); border-radius: 10px; }
-    .plan-tab { padding: 9px 20px; border: 0; background: transparent; color: var(--wine); cursor: pointer; font: 600 10.5px/1 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; border-radius: 7px; transition: background 0.4s var(--soft), color 0.4s var(--soft); }
-    .plan-tab.active { background: var(--wine); color: var(--cream); }
-    .plan-body { position: relative; height: min(64vh, 620px); }
-    .plan-body img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 22px; cursor: zoom-in; opacity: 0; transition: opacity 0.6s var(--soft); }
-    .plan-body img.active { opacity: 1; }
-    .plan-foot { padding: 10px 20px 14px; font: 500 9.5px/1 var(--font-sans); letter-spacing: 0.1em; text-transform: uppercase; color: rgba(138,18,43,0.55); }
+    /* ── PLANTAS: todas lado a lado, em cartões altos ──────────── */
+    .plans { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--gap); padding-bottom: 14px; }
+    .plans > .tile { height: auto; aspect-ratio: 0.42; grid-column: auto; grid-row: auto; }
+    .plans > .tile.paper > img { padding: 10px 10px 54px; }
+    .plans .paper-tag { flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px 12px 12px; }
+    .plans .paper-tag b { font-size: 12.5px; } .plans .paper-tag i { font-size: 9px; }
+    .plans .tile-zoom { display: none; }
 
-    /* ── DESTAQUE · ENTORNO 3D ─────────────────────────────────── */
-    .hero {
-      position: relative; isolation: isolate; overflow: hidden;
-      display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 2.2fr); align-items: center; gap: clamp(8px, 2vw, 36px);
-      min-height: min(76vh, 720px);
-      padding: clamp(22px, 3.4vw, 52px);
-      border-radius: 14px;
-      border: 1px solid var(--cream-40);
-      background:
-        radial-gradient(90% 85% at 68% 46%, rgba(255,252,242,0.28), rgba(255,252,242,0.07) 55%, transparent 76%),
-        linear-gradient(135deg, rgba(255,252,242,0.13), rgba(166,18,43,0.35));
-      box-shadow: 0 50px 90px -40px rgba(40,0,10,0.9), inset 0 1px 0 rgba(255,252,242,0.3);
-      transition: border-radius 1.2s var(--soft);
-    }
-    .hero:hover { border-radius: 24px; }
-    .hero::before, .hero::after {
-      content: ''; position: absolute; z-index: -1; border-radius: 50%; filter: blur(34px); pointer-events: none;
-      animation: drift 22s ease-in-out infinite alternate;
-    }
-    .hero::before { width: 62%; aspect-ratio: 1; right: -12%; top: -34%; background: radial-gradient(circle, var(--red), transparent 66%); }
-    .hero::after  { width: 46%; aspect-ratio: 1; left: -10%; bottom: -36%; background: radial-gradient(circle, rgba(255,252,242,0.30), transparent 66%); animation-duration: 29s; }
-
-    .hero-text { position: relative; z-index: 2; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 9px; padding: 7px 15px 7px 12px; border-radius: 30px; background: var(--cream); color: var(--wine); font: 600 10px/1 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; }
-    .eyebrow::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--red); animation: pulse 2.4s ease-out infinite; }
-    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(166,18,43,0.55); } 70%, 100% { box-shadow: 0 0 0 12px rgba(166,18,43,0); } }
-    .hero h2 { margin-top: 18px; font: 300 clamp(36px, 4.6vw, 66px)/1 var(--font-serif); letter-spacing: -0.03em; }
-    .hero h2 em { display: block; font-style: italic; color: var(--cream-70); }
-    .hero p { margin-top: 18px; max-width: 30ch; font: 400 14px/1.6 var(--font-sans); color: var(--cream-70); }
-    .hero-btn {
-      margin-top: 24px; display: inline-flex; align-items: center; gap: 12px; cursor: pointer;
-      padding: 8px 8px 8px 22px; border: 1px solid var(--cream-40); border-radius: 40px; background: var(--cream-10); color: var(--cream);
-      font: 600 11px/1 var(--font-sans); letter-spacing: 0.1em; text-transform: uppercase;
-      transition: background 0.45s var(--soft), color 0.45s var(--soft), gap 0.6s var(--flow);
-    }
-    .hero-btn span { width: 34px; height: 34px; border-radius: 50%; background: var(--cream); color: var(--wine); display: flex; align-items: center; justify-content: center; transition: transform 0.7s var(--flow); }
-    .hero-btn:hover { background: var(--cream); color: var(--wine); gap: 18px; }
-    .hero-btn:hover span { background: var(--wine); color: var(--cream); transform: rotate(-45deg); }
-
-    .hero-fig { will-change: transform; position: relative; z-index: 1; margin: 0; cursor: zoom-in; animation: floaty 10s ease-in-out infinite; }
-    @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
-    .hero-fig img {
-      display: block; width: 100%; height: auto;
-      filter: drop-shadow(0 40px 38px rgba(50,0,12,0.55)) drop-shadow(0 6px 10px rgba(50,0,12,0.35));
-      transform: perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-      transition: transform 0.9s var(--soft), opacity 1.2s var(--soft);
-      opacity: 0;
-    }
-    .hero-fig.ready img { opacity: 1; }
-    .hero-skeleton { position: absolute; inset: 14% 6%; border-radius: 40%; background: var(--cream-10); animation: breathe 2s ease-in-out infinite; }
-    .hero-fig.ready .hero-skeleton { display: none; }
-    @keyframes breathe { 50% { transform: scale(1.04); opacity: 0.5; } }
+    /* ── VÍDEO ─────────────────────────────────────────────────── */
+    .video-card { position: relative; margin: 0 auto 14px; width: min(100%, calc(72vh * 16 / 9)); aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; border: 1px solid var(--ice-20); background: var(--deep); box-shadow: 0 40px 70px -30px rgba(4,24,40,0.85); }
+    .video-card video { display: block; width: 100%; height: 100%; object-fit: contain; }
 
     /* ── VAZIO / RODAPÉ ────────────────────────────────────────── */
-    #g-disclaimer { text-align: center; font: 500 10.5px/1 var(--font-sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--cream-40); padding: 40px 16px 34px; }
+    #g-disclaimer { text-align: center; font: 500 10.5px/1 var(--font-sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ice-40); padding: 40px 16px 34px; }
 
     /* ── LIGHTBOX ──────────────────────────────────────────────── */
     #lightbox {
       position: fixed; inset: 0; z-index: 9000; display: flex; flex-direction: column;
-      background: radial-gradient(120% 100% at 50% 40%, rgba(138,18,43,0.94), rgba(74,10,23,0.97));
+      background: radial-gradient(120% 100% at 50% 40%, rgba(16,100,108,0.95), rgba(10,47,69,0.98));
       -webkit-backdrop-filter: blur(26px); backdrop-filter: blur(26px);
       opacity: 0; pointer-events: none; transition: opacity 0.55s var(--soft);
     }
     #lightbox.open { opacity: 1; pointer-events: auto; }
     #lb-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 22px 34px; flex-shrink: 0; }
     #lb-title { font: 300 clamp(24px, 2.6vw, 36px)/1.05 var(--font-serif); letter-spacing: -0.015em; }
-    #lb-sub { margin-top: 8px; font: 500 10.5px/1.3 var(--font-sans); letter-spacing: 0.13em; text-transform: uppercase; color: var(--cream-70); }
-    #lb-counter { margin: 8px 0 0 auto; font: 500 11px/1 var(--font-sans); letter-spacing: 0.12em; color: var(--cream-70); }
+    #lb-sub { margin-top: 8px; font: 500 10.5px/1.3 var(--font-sans); letter-spacing: 0.13em; text-transform: uppercase; color: var(--ice-70); }
+    #lb-counter { margin: 8px 0 0 auto; font: 500 11px/1 var(--font-sans); letter-spacing: 0.12em; color: var(--ice-70); }
     #lb-close, .lb-nav, .lb-zoom-btn {
       display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer;
-      border: 1px solid var(--cream-40); background: var(--cream-06); color: var(--cream); border-radius: 50%;
+      border: 1px solid var(--ice-40); background: var(--ice-06); color: var(--ice); border-radius: 50%;
       transition: background 0.4s var(--soft), color 0.4s var(--soft), transform 0.6s var(--flow), opacity 0.3s;
     }
     #lb-close { width: 44px; height: 44px; }
     #lb-close:hover { transform: rotate(90deg); }
-    #lb-close:hover, .lb-nav:hover:not(:disabled), .lb-zoom-btn:hover:not(:disabled) { background: var(--cream); color: var(--wine); }
+    #lb-close:hover, .lb-nav:hover:not(:disabled), .lb-zoom-btn:hover:not(:disabled) { background: var(--ice); color: var(--ink); }
     #lb-body { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 20px 96px 44px; }
     #lb-img {
       display: block; max-width: none; object-fit: contain; flex-shrink: 0; cursor: zoom-in;
       transform-origin: center center; will-change: transform;
-      border-radius: 18px; box-shadow: 0 18px 40px -14px rgba(20,0,6,0.7);
+      border-radius: 18px; box-shadow: 0 18px 40px -14px rgba(4,20,34,0.7);
     }
-    #lb-img.on-paper { background: var(--cream); padding: clamp(10px, 1.8vw, 26px); }
+    #lb-img.on-paper { background: var(--ice); padding: clamp(10px, 1.8vw, 26px); }
     #lb-img.bare { box-shadow: none; border-radius: 0; }
     #lb-img.zoomed { cursor: grab; }
     #lb-img.dragging { cursor: grabbing; }
@@ -341,15 +293,14 @@
     #lb-zoom-bar { display: flex; align-items: center; gap: 8px; }
     .lb-zoom-btn { width: 36px; height: 36px; font: 400 19px/1 var(--font-sans); user-select: none; }
     .lb-zoom-btn:disabled { opacity: 0.2; cursor: default; }
-    #lb-zoom-level { min-width: 44px; text-align: center; font: 500 11px/1 var(--font-sans); letter-spacing: 0.08em; color: var(--cream-70); }
-    #lb-notice { font: 500 10.5px/1 var(--font-sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--cream-40); padding: 8px 16px; border: 1px solid var(--cream-20); border-radius: 40px; }
+    #lb-zoom-level { min-width: 44px; text-align: center; font: 500 11px/1 var(--font-sans); letter-spacing: 0.08em; color: var(--ice-70); }
+    #lb-notice { font: 500 10.5px/1 var(--font-sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ice-40); padding: 8px 16px; border: 1px solid var(--ice-20); border-radius: 40px; }
     #lb-notice:empty { display: none; }
 
     /* ── TABLET / TOUCH ────────────────────────────────────────── */
     @media (max-width: 1100px) {
-      .hero { grid-template-columns: 1fr; text-align: left; min-height: 0; }
-      .hero p { max-width: 46ch; }
       #g-top { gap: 12px; }
+      .plans { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .chip { padding: 10px 16px; }
     }
     @media (hover: none) {
@@ -361,20 +312,19 @@
       #g-grid { width: 100%; }
       :root { --gap: 10px; --k: 0.5; }
       #g-top { flex-wrap: wrap; padding: 10px 12px 10px 18px; row-gap: 6px; border-radius: 12px; }
-      #g-logo { height: 32px; margin-right: auto; }
+      #g-logo { height: 32px; } #g-brand { margin-right: auto; }
       #btn-close { order: 2; width: 42px; height: 42px; }
       #chips { order: 3; flex-basis: 100%; justify-content: flex-start; }
       .chip { min-height: 40px; padding: 0 16px; }
+      .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .mosaic { grid-template-columns: repeat(2, 1fr); grid-auto-rows: auto; }
       .mosaic > .tile { grid-column: auto / span var(--mc, 2); grid-row: auto; aspect-ratio: var(--mar, 1.4); height: auto; translate: none !important; }
       .mosaic > .tile.paper { aspect-ratio: var(--mar, 1.2); }
       .tile-cap { padding: 34px 16px 14px; } .tile-cap b { font-size: 12px; }
       .block-head { flex-direction: column; align-items: flex-start; gap: 4px; }
-      .hero { padding: 24px 18px 28px; }
-      .plan-body { height: 300px; } .plan-tab { padding: 10px 14px; }
       #lb-head { padding: 14px 16px; }
       #lb-body { padding: 8px 8px 24px; }
-      .lb-nav { width: 44px; height: 44px; margin-top: -22px; background: rgba(74,10,23,0.6); border-color: transparent; }
+      .lb-nav { width: 44px; height: 44px; margin-top: -22px; background: rgba(10,47,69,0.6); border-color: transparent; }
       #lb-prev { left: 8px; } #lb-next { right: 8px; }
       #lb-foot { padding: 10px 14px 16px; }
       #lb-notice { font-size: 9.5px; padding: 7px 12px; }
@@ -385,7 +335,6 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
       .reveal { opacity: 1; transform: none; filter: none; }
-      .hero-fig { animation: none; }
       #glow { display: none; }
     }
   </style>
@@ -399,7 +348,7 @@
 
 <div id="g-root">
   <header id="g-top">
-    <img id="g-logo" src="assets/brand/logo.svg" alt="Make it Horizon">
+    <div id="g-brand"><img id="g-logo" src="assets/brand/logo.svg" alt=""><span>Viver<br>Iporá</span></div>
     <nav id="chips" aria-label="Categorias"></nav>
     <button id="btn-close" title="Fechar galeria" aria-label="Fechar">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" width="16" height="16"><path d="M18 6L6 18M6 6l12 12"/></svg>
@@ -445,72 +394,89 @@
 <script>
 // ================================================================
 // CONFIGURAÇÃO DA GALERIA
-// Cada item aponta para assets/<file>.webp (lightbox) e
-// assets/miniaturas/<file>.webp (grade). Para acrescentar uma imagem:
-// jogue o original em _originais/, registre em assets-map.tsv, rode
-// `python build_assets.py` e adicione a linha aqui.
+// Cada item aponta para assets/web/<file>.webp (lightbox) e
+// assets/web/miniaturas/<file>.webp (grade). Para acrescentar uma imagem:
+// jogue o original em assets/, registre em assets-map.tsv, rode
+// `py build_assets.py` e adicione a linha aqui.
 //
-//   w,h   dimensões do arquivo em assets/ (o lightbox calcula o enquadramento)
+//   w,h   dimensões do arquivo gerado (o lightbox calcula o enquadramento)
 //   c,r   largura (de 12 colunas) e altura (em linhas) do cartão no mosaico
 //   m     colunas que ocupa no celular (padrão: 2 se c ≥ 6, senão 1)
 //   start coluna em que o cartão começa (centraliza quando preciso)
-//   paper desenho sobre papel creme (plantas) · hero = destaque do entorno 3D
+//   paper desenho sobre papel claro (implantação e plantas)
 // ================================================================
 const CATS = {
-  'fachada':      { label: 'Fachada' },
-  'areas-comuns': { label: 'Áreas Comuns' },
-  'apartamento':  { label: 'Apartamento' },
-  'entorno':      { label: 'Entorno 3D', hero: true },
-  'implantacao':  { label: 'Implantação' },
-  'plantas':      { label: 'Plantas', toggle: true },
+  'video':       { label: 'Vídeo', video: true },
+  'externas':    { label: 'Externas' },
+  'internas':    { label: 'Internas' },
+  'implantacao': { label: 'Implantação' },
+  'plantas':     { label: 'Plantas', plans: true },
 };
 const MODES = {
-  imagens: ['fachada', 'areas-comuns', 'apartamento'],
-  plantas: ['entorno', 'implantacao', 'plantas'],
-  all:     ['fachada', 'areas-comuns', 'apartamento', 'entorno', 'implantacao', 'plantas'],
+  imagens: ['externas', 'internas'],
+  plantas: ['implantacao', 'plantas'],
+  video:   ['video'],
+  all:     ['video', 'externas', 'internas', 'implantacao', 'plantas'],
 };
 const NOTICE = 'Imagens meramente ilustrativas.';
+const VIDEO = {
+  title: 'Viver Iporá',
+  poster: 'assets/web/video/capa.webp',
+  hd: 'assets/web/video/viver-ipora-1080.mp4',
+  sd: 'assets/web/video/viver-ipora-720.mp4',     // celulares e telas pequenas
+};
 
 const ITEMS = [
-  // ═══ FACHADA ═══
-  { id: 1,  cat: 'fachada', file: 'fachada/amanhecer',      w: 1620, h: 1080, c: 7, r: 5, title: 'Fachada',      sub: 'Amanhecer' },
-  { id: 2,  cat: 'fachada', file: 'fachada/acesso-garagem', w: 1080, h: 1080, c: 5, r: 5, title: 'Acesso',       sub: 'Torre e garagem' },
-  { id: 3,  cat: 'fachada', file: 'fachada/entardecer',     w: 1620, h: 1080, c: 5, r: 4, title: 'Fachada',      sub: 'Entardecer' },
-  { id: 4,  cat: 'fachada', file: 'fachada/vista-aerea',    w: 1920, h: 1080, c: 7, r: 4, title: 'Vista Aérea',  sub: 'Implantação no entorno' },
+  // ═══ EXTERNAS ═══
+  { id: 1, cat: 'externas', file: 'externas/externa-08', w: 1920, h: 1080, c: 6, r: 6, title: 'Rua do Residencial', sub: 'Vista geral' },
+  { id: 2, cat: 'externas', file: 'externas/externa-04', w: 1920, h: 1080, c: 6, r: 6, title: 'Fachada', sub: 'Frente da casa' },
+  { id: 3, cat: 'externas', file: 'externas/externa-05', w: 1920, h: 1080, c: 4, r: 4, title: 'Fachada', sub: 'Vista da rua' },
+  { id: 4, cat: 'externas', file: 'externas/externa-06', w: 1920, h: 1080, c: 4, r: 4, title: 'Vizinhança', sub: 'Casas e calçada' },
+  { id: 5, cat: 'externas', file: 'externas/externa-07', w: 1920, h: 1080, c: 4, r: 4, title: 'Fachada', sub: 'Jardim frontal' },
+  { id: 6, cat: 'externas', file: 'externas/externa-01', w: 1920, h: 1080, c: 4, r: 4, title: 'Fachada', sub: 'Entrada' },
+  { id: 7, cat: 'externas', file: 'externas/externa-02', w: 1920, h: 1080, c: 4, r: 4, title: 'Fundos', sub: 'Quintal' },
+  { id: 8, cat: 'externas', file: 'externas/externa-03', w: 1920, h: 1080, c: 4, r: 4, title: 'Área de Serviço', sub: 'Lavanderia externa' },
 
-  // ═══ ÁREAS COMUNS ═══
-  { id: 10, cat: 'areas-comuns', file: 'areas-comuns/academia',        w: 1839, h: 1080, c: 7, r: 4, title: 'Academia',        sub: 'Equipamentos e espaldar' },
-  { id: 11, cat: 'areas-comuns', file: 'areas-comuns/kids',            w: 1296, h: 1080, c: 5, r: 4, title: 'Espaço Kids',     sub: 'Playground e brinquedos' },
-  { id: 12, cat: 'areas-comuns', file: 'areas-comuns/fogueira',        w: 1440, h: 1080, c: 5, r: 5, title: 'Fogueira',        sub: 'Lounge ao ar livre' },
-  { id: 13, cat: 'areas-comuns', file: 'areas-comuns/salao-de-festas', w: 1440, h: 1080, c: 7, r: 5, title: 'Salão de Festas', sub: 'Mesas e bancada' },
-  { id: 14, cat: 'areas-comuns', file: 'areas-comuns/picnic',          w: 1440, h: 1080, c: 7, r: 4, title: 'Picnic',          sub: 'Mesa de piquenique' },
-  { id: 15, cat: 'areas-comuns', file: 'areas-comuns/redario',         w: 1440, h: 1080, c: 5, r: 4, m: 2, title: 'Rêdario',  sub: 'Redes e jardim' },
-
-  // ═══ APARTAMENTO ═══
-  { id: 20, cat: 'apartamento', file: 'apartamento/sala',            w: 1440, h: 1080, c: 7, r: 5, title: 'Sala',            sub: 'Estar e jantar' },
-  { id: 21, cat: 'apartamento', file: 'apartamento/jardim-privativo', w: 1080, h: 1080, c: 5, r: 5, title: 'Jardim Privativo', sub: 'Área externa' },
-  { id: 22, cat: 'apartamento', file: 'apartamento/cozinha',         w: 1440, h: 1080, c: 4, r: 4, title: 'Cozinha',         sub: 'Cozinha e jantar integrados' },
-  { id: 23, cat: 'apartamento', file: 'apartamento/quarto-casal',    w: 1440, h: 1080, c: 4, r: 4, title: 'Quarto de Casal', sub: 'Dormitório' },
-  { id: 24, cat: 'apartamento', file: 'apartamento/quarto-infantil', w: 1440, h: 1080, c: 4, r: 4, m: 1, title: 'Quarto Infantil', sub: 'Dormitório' },
-  { id: 25, cat: 'apartamento', file: 'apartamento/lavanderia',      w: 1440, h: 1080, c: 7, r: 5, title: 'Lavanderia',      sub: 'Na varanda' },
-  { id: 26, cat: 'apartamento', file: 'apartamento/varanda-gourmet', w: 1176, h: 1080, c: 5, r: 5, title: 'Varanda Gourmet', sub: 'Com churrasqueira' },
-
-  // ═══ ENTORNO 3D — destaque ═══
-  { id: 30, cat: 'entorno', file: 'plantas/entorno-3d', w: 4224, h: 2586, hero: true,
-    title: 'Entorno 3D', sub: 'Implantação em perspectiva',
-    text: 'O empreendimento e o seu entorno em perspectiva 3D.' },
+  // ═══ INTERNAS ═══
+  { id: 20, cat: 'internas', file: 'internas/interna-01', w: 1800, h: 1384, c: 6, r: 7, title: 'Sala', sub: 'Estar e jantar' },
+  { id: 21, cat: 'internas', file: 'internas/interna-08', w: 1800, h: 1385, c: 6, r: 7, title: 'Sala de Estar', sub: 'Sofá e jantar' },
+  { id: 22, cat: 'internas', file: 'internas/interna-10', w: 1800, h: 1385, c: 4, r: 5, title: 'Sala', sub: 'Estar e TV' },
+  { id: 23, cat: 'internas', file: 'internas/interna-03', w: 1800, h: 1385, c: 4, r: 5, title: 'Sala de TV', sub: 'Painel amadeirado' },
+  { id: 24, cat: 'internas', file: 'internas/interna-09', w: 1800, h: 1385, c: 4, r: 5, title: 'Sala de TV', sub: 'Vista da mesa' },
+  { id: 25, cat: 'internas', file: 'internas/interna-04', w: 1800, h: 1385, c: 4, r: 5, title: 'Cozinha', sub: 'Bancada e fogão' },
+  { id: 26, cat: 'internas', file: 'internas/interna-11', w: 1800, h: 1385, c: 4, r: 5, title: 'Cozinha', sub: 'Pia e armários' },
+  { id: 27, cat: 'internas', file: 'internas/interna-12', w: 1800, h: 1385, c: 4, r: 5, title: 'Cozinha', sub: 'Corredor integrado' },
+  { id: 28, cat: 'internas', file: 'internas/interna-02', w: 1800, h: 1384, c: 6, r: 7, title: 'Cozinha', sub: 'Geladeira e nichos' },
+  { id: 29, cat: 'internas', file: 'internas/interna-07', w: 1800, h: 1385, c: 6, r: 7, title: 'Banheiro', sub: 'Bancada e box' },
+  { id: 30, cat: 'internas', file: 'internas/interna-05', w: 1800, h: 1385, c: 4, r: 5, title: 'Quarto de Casal', sub: 'Vista frontal' },
+  { id: 31, cat: 'internas', file: 'internas/interna-13', w: 1800, h: 1385, c: 4, r: 5, title: 'Quarto de Casal', sub: 'Cabeceira' },
+  { id: 32, cat: 'internas', file: 'internas/interna-14', w: 1800, h: 1385, c: 4, r: 5, title: 'Quarto de Casal', sub: 'Guarda-roupa' },
+  { id: 33, cat: 'internas', file: 'internas/interna-06', w: 1800, h: 1385, c: 4, r: 5, title: 'Quarto Infantil', sub: 'Beliche e estudo' },
+  { id: 34, cat: 'internas', file: 'internas/interna-15', w: 1800, h: 1385, c: 4, r: 5, title: 'Quarto Infantil', sub: 'Cama casinha' },
+  { id: 35, cat: 'internas', file: 'internas/interna-16', w: 1800, h: 1385, c: 4, r: 5, title: 'Quarto Infantil', sub: 'Guarda-roupa' },
 
   // ═══ IMPLANTAÇÃO ═══
-  { id: 40, cat: 'implantacao', file: 'plantas/implantacao', w: 4000, h: 3409, c: 8, r: 8, start: 3, paper: true,
-    title: 'Implantação', sub: '' },
+  { id: 50, cat: 'implantacao', file: 'implantacao/implantacao', w: 3000, h: 1680, c: 10, r: 9, title: 'Implantação', sub: 'Quadras e lotes', start: 2, paper: true },
 
-  // ═══ PLANTAS ═══
-  { id: 50, cat: 'plantas', file: 'plantas/planta-meio',  w: 3726, h: 2282, c: 7, r: 5, paper: true, tag: 'Planta',
-    title: 'Planta Meio',  sub: 'Apartamento de meio' },
-  { id: 51, cat: 'plantas', file: 'plantas/planta-ponta', w: 2792, h: 2223, c: 5, r: 5, paper: true, tag: 'Planta',
-    title: 'Planta Ponta', sub: 'Apartamento de ponta' },
+  // ═══ PLANTAS ═══  (w,h preenchidos abaixo, a partir das imagens geradas)
+  { id: 60, cat: 'plantas', file: 'plantas/padrao-mod-1', w: 499, h: 2000, c: 3, r: 4, title: 'Padrão 1', sub: 'Modelo 1', paper: true },
+  { id: 61, cat: 'plantas', file: 'plantas/padrao-mod-2', w: 518, h: 2000, c: 3, r: 4, title: 'Padrão 2', sub: 'Modelo 2', paper: true },
+  { id: 62, cat: 'plantas', file: 'plantas/v01', w: 601, h: 2000, c: 3, r: 4, title: 'Opção 01', sub: 'Ampliação', paper: true },
+  { id: 63, cat: 'plantas', file: 'plantas/v02', w: 500, h: 2000, c: 3, r: 4, title: 'Opção 02', sub: 'Ampliação', paper: true },
+  { id: 64, cat: 'plantas', file: 'plantas/v03', w: 509, h: 2000, c: 3, r: 4, title: 'Opção 03', sub: 'Ampliação', paper: true },
+  { id: 65, cat: 'plantas', file: 'plantas/v04', w: 500, h: 2000, c: 3, r: 4, title: 'Opção 04', sub: 'Ampliação', paper: true },
+  { id: 66, cat: 'plantas', file: 'plantas/v05', w: 509, h: 2000, c: 3, r: 4, title: 'Opção 05', sub: 'Ampliação', paper: true },
+  { id: 67, cat: 'plantas', file: 'plantas/v06', w: 615, h: 2000, c: 3, r: 4, title: 'Opção 06', sub: 'Ampliação', paper: true },
+  { id: 68, cat: 'plantas', file: 'plantas/v07', w: 1465, h: 2000, c: 3, r: 4, title: 'Opção 07', sub: 'Ampliação', paper: true },
+  { id: 69, cat: 'plantas', file: 'plantas/v08', w: 1466, h: 2000, c: 3, r: 4, title: 'Opção 08', sub: 'Ampliação', paper: true },
+  { id: 70, cat: 'plantas', file: 'plantas/v09', w: 519, h: 2000, c: 3, r: 4, title: 'Opção 09', sub: 'Ampliação', paper: true },
+  { id: 71, cat: 'plantas', file: 'plantas/v10', w: 518, h: 2000, c: 3, r: 4, title: 'Opção 10', sub: 'Ampliação', paper: true },
+  { id: 72, cat: 'plantas', file: 'plantas/v11', w: 534, h: 2000, c: 3, r: 4, title: 'Opção 11', sub: 'Ampliação', paper: true },
+  { id: 73, cat: 'plantas', file: 'plantas/v12', w: 533, h: 2000, c: 3, r: 4, title: 'Opção 12', sub: 'Ampliação', paper: true },
+  { id: 74, cat: 'plantas', file: 'plantas/v13', w: 600, h: 2000, c: 3, r: 4, title: 'Opção 13', sub: 'Ampliação', paper: true },
+  { id: 75, cat: 'plantas', file: 'plantas/v14', w: 600, h: 2000, c: 3, r: 4, title: 'Opção 14', sub: 'Ampliação', paper: true },
 ];
-ITEMS.forEach(i => { i.src = `assets/${i.file}.webp`; i.thumb = `assets/miniaturas/${i.file}.webp`; });
+ITEMS.forEach(i => { i.src = `assets/web/${i.file}.webp`; i.thumb = `assets/web/miniaturas/${i.file}.webp`; });
 
 // ================================================================
 // ENGINE
@@ -539,6 +505,7 @@ const SVG_WAVE = '<span class="rule"></span>';
 // ── chips (filtros) ──────────────────────────────────────────────
 function renderChips() {
   el.chips.innerHTML = '<span class="chip-ink"></span>';
+  if (catsInMode().length < 2) { el.chips.style.visibility = 'hidden'; return; }
   const list = [{ id: 'all', label: 'Todas' }, ...catsInMode().map(id => ({ id, label: CATS[id].label }))];
   list.forEach(c => {
     const b = document.createElement('button');
@@ -574,6 +541,7 @@ function swapGallery() {
 
 function renderGallery() {
   if (io) io.disconnect();
+  pauseVideos();                 // um <video> removido do DOM continuaria com áudio
   el.grid.innerHTML = '';
   st.lb = [];
   const ids = st.cat === 'all' ? catsInMode() : [st.cat];
@@ -588,31 +556,22 @@ function buildBlock(cid) {
   const sec = document.createElement('section');
   sec.className = 'block b-' + cid;
 
-  if (cat.hero) {
-    items.forEach(it => { st.lb.push(it); sec.appendChild(buildHero(it)); });
-    return sec;
-  }
-
   const [first, ...rest] = cat.label.split(' ');
   const head = document.createElement('div');
   head.className = 'block-head reveal';
   head.innerHTML =
     `<div><h2 class="block-title">${first}${rest.length ? ' <em>' + rest.join(' ') + '</em>' : ''}</h2>${SVG_WAVE}</div>` +
-    `<span class="block-meta">${String(items.length).padStart(2, '0')} ${items.length > 1 ? 'imagens' : 'imagem'}</span>`;
+    `<span class="block-meta">${cat.video ? 'Filme conceito' : String(items.length).padStart(2, '0') + (items.length > 1 ? ' imagens' : ' imagem')}</span>`;
   sec.appendChild(head);
 
-  if (cat.toggle) {
-    items.forEach(it => st.lb.push(it));
-    sec.appendChild(buildPlanCard(items));
-    return sec;
-  }
+  if (cat.video) { sec.appendChild(buildVideo()); return sec; }
 
   const mosaic = document.createElement('div');
-  mosaic.className = 'mosaic';
+  mosaic.className = cat.plans ? 'plans' : 'mosaic';
   items.forEach((it, i) => {
     st.lb.push(it);
     const t = buildTile(it, i);
-    t.style.setProperty('--d', (i % 3) * 0.11 + 's');
+    t.style.setProperty('--d', (i % (cat.plans ? 8 : 3)) * (cat.plans ? 0.05 : 0.11) + 's');
     mosaic.appendChild(t);
   });
   sec.appendChild(mosaic);
@@ -663,67 +622,22 @@ function buildTile(item, n) {
   return t;
 }
 
-function buildPlanCard(items) {
+function buildVideo() {
   const card = document.createElement('div');
-  card.className = 'plan-card reveal';
-  card.innerHTML = '<div class="plan-head"><div class="plan-name"></div><div class="plan-tabs"></div></div><div class="plan-body"></div><div class="plan-foot">Clique na planta para ampliar</div>';
-  const name = card.querySelector('.plan-name'), tabs = card.querySelector('.plan-tabs'), body = card.querySelector('.plan-body');
-  const imgs = [], btns = [];
-  const show = i => {
-    imgs.forEach((m, k) => m.classList.toggle('active', k === i));
-    btns.forEach((b, k) => b.classList.toggle('active', k === i));
-    name.innerHTML = items[i].title + '<small>' + items[i].sub + '</small>';
-  };
-  items.forEach((it, i) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'plan-tab'; b.textContent = it.title;
-    b.addEventListener('click', () => show(i));
-    tabs.appendChild(b); btns.push(b);
-    const m = new Image();
-    m.src = it.src; m.alt = it.title + ' — ' + it.sub; m.decoding = 'async';
-    m.addEventListener('click', () => openLb(it, null));
-    body.appendChild(m); imgs.push(m);
-  });
-  show(0);
+  card.className = 'video-card reveal';
+  const v = document.createElement('video');
+  v.controls = true;
+  v.playsInline = true;
+  v.preload = 'metadata';
+  v.poster = VIDEO.poster;
+  v.src = matchMedia('(max-width: 900px)').matches ? VIDEO.sd : VIDEO.hd;
+  v.setAttribute('aria-label', VIDEO.title);
+  card.appendChild(v);
+  // no modo só-vídeo já começa a tocar (se o navegador deixar; senão fica a capa com o play)
+  if (MODE === 'video') v.play().catch(() => {});
   return card;
 }
-
-function buildHero(item) {
-  const h = document.createElement('div');
-  h.className = 'hero reveal';
-  h.innerHTML =
-    `<div class="hero-text">
-       <span class="eyebrow">Destaque</span>
-       <h2>Entorno <em>3D</em></h2>
-       <p>${item.text}</p>
-       <button class="hero-btn" type="button">Ampliar imagem<span>${SVG_ZOOM}</span></button>
-     </div>
-     <figure class="hero-fig"><div class="hero-skeleton"></div></figure>`;
-  const fig = h.querySelector('.hero-fig');
-  const img = new Image();
-  img.src = item.src;                       // o destaque carrega a versão grande (nitidez em tela retina)
-  img.alt = item.title + ' — ' + item.sub;
-  img.decoding = 'async';
-  const ready = () => fig.classList.add('ready');
-  img.addEventListener('load', ready);
-  img.addEventListener('error', ready);
-  fig.appendChild(img);
-  if (img.complete) ready();
-
-  // inclinação 3D suave conforme o cursor
-  h.addEventListener('pointermove', e => {
-    if (e.pointerType === 'touch' || REDUCED) return;
-    const r = h.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-    img.style.setProperty('--ry', (x * 9).toFixed(2) + 'deg');
-    img.style.setProperty('--rx', (-y * 7).toFixed(2) + 'deg');
-  });
-  h.addEventListener('pointerleave', () => { img.style.setProperty('--ry', '0deg'); img.style.setProperty('--rx', '0deg'); });
-  const open = () => openLb(item, null);
-  fig.addEventListener('click', open);
-  h.querySelector('.hero-btn').addEventListener('click', open);
-  return h;
-}
+const pauseVideos = () => el.grid.querySelectorAll('video').forEach(v => v.pause());
 
 // unidade de linha do mosaico = largura de uma coluna (cartões ficam proporcionais em qualquer tela)
 function layoutMosaics() {
@@ -767,10 +681,9 @@ function fitLb(item) {
 
 function setLbImage(item) {
   el.lbImg.classList.toggle('on-paper', !!item.paper);
-  el.lbImg.classList.toggle('bare', !!item.hero);
   fitLb(item);
   el.lbImg.alt = item.title + ' — ' + item.sub;
-  if (item.paper || item.hero) { el.lbImg.src = item.src; return; }   // desenhos e 3D: sempre a versão grande
+  if (item.paper) { el.lbImg.src = item.src; return; }   // desenhos: sempre a versão grande
   el.lbImg.src = item.thumb;                  // já está em cache (veio da grade): aparece na hora…
   const full = new Image();
   full.src = item.src;
@@ -789,6 +702,7 @@ function setLbText(item) {
 function openLb(item, fromEl) {
   st.idx = st.lb.indexOf(item);
   if (st.idx < 0) return;
+  pauseVideos();
   if (window._lbResetZoom) window._lbResetZoom();
   setLbText(item);
   setLbImage(item);
@@ -850,6 +764,7 @@ function onLbKey(e) {
 
 // ── fechar (3DVista) ─────────────────────────────────────────────
 function closeGallery() {
+  pauseVideos();
   if (window.parent !== window) window.parent.postMessage({ action: 'closeGallery' }, '*');
 }
 
