@@ -29,7 +29,7 @@ assets/{externas,internas,implantacao,plantas,video}/   originais, FORA do git e
 |------|-----------|
 | video | Vídeo conceito (1080p; 720p em telas pequenas) |
 | imagens | Externas (8) · Internas (16) |
-| plantas | Implantação · Plantas (2 padrões + 14 opções de ampliação) |
+| plantas | Implantação · Plantas (Modelo 1 e Modelo 2, alternados em tela cheia) |
 
 ## Acrescentar imagens
 
@@ -49,4 +49,4 @@ Trechos prontos em `3dvista-snippets.md`: `GaleriaImagens(1|0)`, `GaleriaPlantas
 
 ## Pendências
 
-- Legendas das imagens e nomes das plantas ("Padrão 1/2", "Opção 01–14") descrevem o que se vê; revisar com o cliente.
+- Legendas das imagens e nomes das plantas ("Modelo 1/2") descrevem o que se vê; revisar com o cliente.

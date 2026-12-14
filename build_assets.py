@@ -57,13 +57,16 @@ def images():
         if not src.exists():
             print(f'  falta: {rel}')
             continue
-        if fresh(src, full) and fresh(src, thumb):
+        plan = dst.startswith('plantas/')
+        flat = OUT / f'{dst}-h.webp'   # planta deitada (girada 90 graus)
+        if fresh(src, full) and fresh(src, thumb) and (not plan or fresh(src, flat)):
             skipped += 1
             continue
         im = Image.open(src)
-        if dst.startswith('plantas/'):
+        if plan:
             im = trim(im.convert('RGBA'))
             save(im, full, 90)
+            save(im.transpose(Image.ROTATE_90), flat, 90)
             save(fit(im, 900), thumb, 80)
         else:
             im = im.convert('RGB')
