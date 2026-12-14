@@ -18,15 +18,15 @@ GaleriaPlantas(1);   // abre implantação + plantas  · GaleriaPlantas(0) fecha
 GaleriaVideo(1);     // abre o vídeo                · GaleriaVideo(0) fecha
 ```
 
-## Transição com o ícone (troca de cena)
+## Transição com o ícone (iniciar experiência e home)
 
-Carregada junto com o loader. Ordem das ações no botão:
+Carregada junto com o loader. Nos botões **Iniciar experiência** e **Home**, mantenha a ação nativa
+de troca de panorama e acrescente uma ação JavaScript:
 
-1. **JavaScript:** `animateTransitionLogo(1);`   (cobre a tela com o ícone)
-2. **Wait:** 900 ms
-3. *Ação original de troca de cena*
-4. **Wait:** 300 ms
-5. **JavaScript:** `animateTransitionLogo(0);`   (revela a cena nova)
+```js
+animateTransitionLogo(1);
+setTimeout(() => { animateTransitionLogo(0); }, 1200);
+```
 
 ## 3. Fade global na troca de período (diurno ↔ entardecer)
 
