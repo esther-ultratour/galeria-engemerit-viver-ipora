@@ -18,6 +18,16 @@ GaleriaPlantas(1);   // abre implantação + plantas  · GaleriaPlantas(0) fecha
 GaleriaVideo(1);     // abre o vídeo                · GaleriaVideo(0) fecha
 ```
 
+## Transição com o ícone (troca de cena)
+
+Carregada junto com o loader. Ordem das ações no botão:
+
+1. **JavaScript:** `animateTransitionLogo(1);`   (cobre a tela com o ícone)
+2. **Wait:** 900 ms
+3. *Ação original de troca de cena*
+4. **Wait:** 300 ms
+5. **JavaScript:** `animateTransitionLogo(0);`   (revela a cena nova)
+
 ## 3. Fade global na troca de período (diurno ↔ entardecer)
 
 No botão de troca, monte a sequência de ações nesta ordem:

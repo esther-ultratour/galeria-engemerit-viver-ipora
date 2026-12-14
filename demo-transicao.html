@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo — transição pelo ícone</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; font-family: system-ui, sans-serif; }
+  #scene { position: fixed; inset: 0; background-size: cover; background-position: center; }
+  #btn { position: fixed; left: 50%; bottom: 32px; transform: translateX(-50%); z-index: 10; padding: 14px 28px; border: 0; border-radius: 10px; cursor: pointer; background: #E7EAEC; color: #0C7533; font: 600 12px/1 system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div id="scene"></div>
+<button id="btn">Trocar imagem</button>
+<script src="transition-logo.js"></script>
+<script>
+  const IMGS = ['externas/externa-08', 'externas/externa-04', 'internas/interna-01', 'internas/interna-06'].map(f => 'assets/web/' + f + '.webp');
+  const scene = document.getElementById('scene'), btn = document.getElementById('btn');
+  let i = 0;
+  scene.style.backgroundImage = 'url(' + IMGS[0] + ')';
+  IMGS.forEach(src => { new Image().src = src; });
+  btn.addEventListener('click', () => {
+    btn.disabled = true;
+    animateTransitionLogo(1);
+    setTimeout(() => { i = (i + 1) % IMGS.length; scene.style.backgroundImage = 'url(' + IMGS[i] + ')'; }, 900);
+    setTimeout(() => animateTransitionLogo(0), 1200);
+    setTimeout(() => { btn.disabled = false; }, 2400);
+  });
+</script>
+</body>
+</html>

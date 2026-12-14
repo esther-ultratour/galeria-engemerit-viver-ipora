@@ -61,6 +61,13 @@
     }
   }
 
+  // transição "revelação pelo ícone" (animateTransitionLogo) — carregada junto
+  (function () {
+    var t = d.createElement('script');
+    t.src = BASE + 'transition-logo.js?v=' + Date.now();
+    d.head.appendChild(t);
+  }());
+
   // ── API pública ──────────────────────────────────────────────
   // GaleriaImagens(1) → abre galeria de imagens · GaleriaImagens(0) → fecha
   w.GaleriaImagens = function (show) {
